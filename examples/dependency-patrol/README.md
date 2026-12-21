@@ -56,13 +56,13 @@ still lands on a human's desk:
 
 ```mermaid
 flowchart LR
-    subgraph lane1["Dependabot alone"]
-        direction LR
-        A1["Advisory<br/>published"] --> A2["Alert raised"] --> A3["Version-bump PR<br/>(per dependency,<br/>or grouped)"] --> A4["CI runs"] --> H1{{"Human: triage alerts,<br/>judge version picks,<br/>assess compatibility,<br/>merge N PRs"}}
-    end
     subgraph lane2["This patrol"]
         direction LR
         B1["Advisory<br/>published"] --> B2["Weekly audit<br/>of main"] --> B3["Agent selects versions,<br/>writes the rationale"] --> B4["Builds + tests + smoke-tests<br/>in a sandbox"] --> B5["ONE PR, per-CVE table,<br/>re-verified weekly<br/>with evidence"] --> H2{{"Human: review<br/>one PR, merge"}}
+    end
+    subgraph lane1["Dependabot alone"]
+        direction LR
+        A1["Advisory<br/>published"] --> A2["Alert raised"] --> A3["Version-bump PR<br/>(per dependency,<br/>or grouped)"] --> A4["CI runs"] --> H1{{"Human: triage alerts,<br/>judge version picks,<br/>assess compatibility,<br/>merge N PRs"}}
     end
 ```
 
