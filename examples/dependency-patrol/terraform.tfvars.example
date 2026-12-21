@@ -1,0 +1,24 @@
+# Copy to terraform.tfvars (gitignored) and fill in, or export as TF_VAR_* env
+# vars. Never commit real values.
+
+# Your Claude Console organization ID (Console → Settings, or `ant auth status`).
+organization_id = "org_..."
+
+# Repositories to patrol. One agent deployment per entry; `stack` selects the
+# sandbox toolchain (node | python | go | rust).
+repositories = {
+  my-api = {
+    url   = "https://github.com/your-org/your-repo"
+    stack = "node"
+  }
+}
+
+# GitHub fine-grained PAT, scoped to ONLY the repos above, with
+# contents:read+write and pull_requests:write. Prefer the env var form so the
+# token never touches a file:
+#   export TF_VAR_github_token="github_pat_..."
+# github_token = "github_pat_..."
+
+# Bump after rotating github_token so Terraform re-sends the new value
+# (write-only arguments are otherwise never re-sent).
+github_token_version = 1

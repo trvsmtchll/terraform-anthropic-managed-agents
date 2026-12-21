@@ -1,0 +1,25 @@
+# Terraform state — contains resource attributes in plaintext. Never commit.
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Variable files may carry credentials; commit only *.tfvars.example
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Plans, crash logs, overrides
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Local env files
+.env
+*.env
+
+# OS noise
+.DS_Store
