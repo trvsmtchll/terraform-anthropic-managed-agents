@@ -99,8 +99,12 @@ factor, governance story.
    the one-resource diff — "that's the change-review process for giving an AI
    agent access to a new codebase." (~4 min)
 
-**Honest caveat:** it scored 3/5 on demo-readiness because a live run needs a
-GitHub token and a sacrificial repo with a known-vulnerable lockfile (worth
-preparing in advance — a repo pinned to an old `lodash`/`requests` works).
-If the venue allows no prep at all, `competitive-intel` is the fallback
-centerpiece; it trades feature depth for a guaranteed live apply.
+**Honest caveat:** it scored 3/5 on demo-readiness because a live run needs
+two things beyond an org ID: a GitHub fine-grained PAT, and a target repo
+with known-vulnerable pins *and a real test suite* (so the rubric's "tests
+pass" criterion means something). The fastest path to both: fork
+[`harbormaster-demo/dockside-api`](https://github.com/harbormaster-demo/dockside-api)
+— it ships deliberately old `axios`/`lodash` pins with passing tests — scope
+a PAT to your fork, and point the patrol at it. If you want zero setup for a
+first apply, start with `competitive-intel` instead; it trades feature depth
+for needing no credentials at all.
