@@ -9,7 +9,7 @@ provider schema (v0.1.x), and the flagship example has been running in
 production-style conditions — scheduled, unsupervised, budget-capped — since
 2026-12-11.
 
-**Live demo:** the dependency-patrol example patrols
+**Live demo:** the [dependency-patrol](examples/dependency-patrol/) example patrols
 [`harbormaster-demo/dockside-api`](https://github.com/harbormaster-demo/dockside-api),
 a deliberately vulnerable repo. The full paper trail is in
 [PR #1](https://github.com/harbormaster-demo/dockside-api/pull/1): the agent's
@@ -127,10 +127,10 @@ Five criteria, 1–5 each (25 max):
 
 | Example | Demo-ready | Biz value | Coverage | Wow | Governance | Total | Grade |
 | --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| **dependency-patrol** | 3 | 5 | 5 | 5 | 5 | **23** | **A** |
-| competitive-intel | 5 | 4 | 3 | 4 | 4 | 20 | A− |
-| incident-copilot | 2 | 5 | 4 | 3 | 5 | 19 | B+ |
-| agent-landing-zone | 4 | 4 | 3 | 2 | 5 | 18 | B+ |
+| **[dependency-patrol](examples/dependency-patrol/)** | 3 | 5 | 5 | 5 | 5 | **23** | **A** |
+| [competitive-intel](examples/competitive-intel/) | 5 | 4 | 3 | 4 | 4 | 20 | A− |
+| [incident-copilot](examples/incident-copilot/) | 2 | 5 | 4 | 3 | 5 | 19 | B+ |
+| [agent-landing-zone](examples/agent-landing-zone/) | 4 | 4 | 3 | 2 | 5 | 18 | B+ |
 
 - **Demo-ready** — how little you need beyond an org ID to run it live.
 - **Biz value** — how directly it maps to work someone is paid to do today.
@@ -138,11 +138,13 @@ Five criteria, 1–5 each (25 max):
 - **Wow** — does the audience see something they couldn't get another way.
 - **Governance** — strength of the budgets/permissions/secrets/audit story.
 
-**Recommendation: `dependency-patrol`** as the centerpiece — highest business
-value, broadest feature coverage, and the clearest "agents as governed
-infrastructure" narrative. Open with `competitive-intel` live (it applies in
-~2 minutes with no credentials), then walk `dependency-patrol` as the
-production pattern. Full rationale in the executive summary.
+**Recommendation: [`dependency-patrol`](examples/dependency-patrol/)** as the
+centerpiece — highest business value, broadest feature coverage, and the
+clearest "agents as governed infrastructure" narrative; its README has the
+weekly decision flow, the field-evidence table, and the Dependabot
+comparison. Open with [`competitive-intel`](examples/competitive-intel/) live
+(it applies in ~2 minutes with no credentials), then walk `dependency-patrol`
+as the production pattern. Full rationale in the executive summary.
 
 ## Provenance & license
 
