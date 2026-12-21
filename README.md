@@ -22,6 +22,43 @@ and the recommended demo explained end to end, and
 control the stack enforces, mapped to SOC 2 / ISO 27001 / NIST AI RMF, with
 field evidence.
 
+## Architecture
+
+Two planes. You own the left one — plain Terraform in a reviewed repo.
+Anthropic hosts the right one — there is **no agent runtime, scheduler, or
+sandbox for you to stand up**. The numbers on the edges are section
+references into [CONTROL_CATALOG.md](CONTROL_CATALOG.md), where each control
+is documented with field evidence and SOC 2 / ISO 27001 / NIST AI RMF
+mappings.
+
+```mermaid
+flowchart LR
+    subgraph control["CONTROL PLANE — your repo, reviewed as code"]
+        direction TB
+        OP["Operator / CI"] -->|"terraform plan + apply<br/>reviewed change — 4.1"| TF["Terraform<br/>(anthropics/anthropic provider)"]
+        TF --> ENV["Environment<br/>deny-by-default egress — 3.1"]
+        TF --> VLT["Vault<br/>write-only secrets — 2.1"]
+        TF --> AGT["Agent definition<br/>versioned + pinned — 4.2"]
+        TF --> DEP["Scheduled deployment<br/>cron + USD budget cap — 5.1"]
+    end
+
+    subgraph runtime["RUNTIME PLANE — hosted by Anthropic, nothing to operate"]
+        direction TB
+        CRON["Cron fires"] --> SESS["Session in ephemeral sandbox — 9.1"]
+        SESS -->|"credential substituted at egress — 2.2<br/>scoped fine-grained PAT — 1.2"| GH["GitHub repo"]
+        SESS --> WORK["audit → patch → test"]
+        WORK --> OUT["One PR or evidence comment"]
+        OUT --> GRD["Independent grader vs. rubric — 7.1<br/>agent cannot self-approve — 6.3"]
+        GRD -->|"not satisfied: iterate (max 5)"| SESS
+        SESS --> LOG["Full session transcript — 8.1"]
+    end
+
+    DEP -.->|"schedule + budget"| CRON
+    ENV -.->|"sandbox + allowlist"| SESS
+    VLT -.->|"secret (never in sandbox)"| GH
+    AGT -.->|"behavior + tools"| SESS
+```
+
 ## Layout
 
 ```
